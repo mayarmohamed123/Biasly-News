@@ -1,69 +1,61 @@
-import Image from "next/image";
+import { ArticleCard } from "@/components/home/articleCard";
+import { HeroSection } from "@/components/home/heroSection";
+import type { Story } from "@/components/home/types";
+
+const stories: Story[] = [
+  {
+    slug: "the-shifting-tides-of-global-economic-policy",
+    category: "Global times",
+    date: "Aug 28, 2026",
+    title: "The Shifting Tides of Global Economic Policy",
+    description:
+      "An in-depth look at how recent monetary decisions are framing the narrative around inflation and international trade relations.",
+    imageStyle: "architecture",
+    metrics: ["74% neutral framing", "Centre 51%", "High confidence"],
+  },
+  {
+    slug: "silicon-valleys-response-to-new-ai-regulations",
+    category: "Technological",
+    date: "Aug 27, 2026",
+    title: "Silicon Valley’s Response to New AI Regulations",
+    description:
+      "Evaluating the rhetorical strategies used by major tech firms to advocate for self-regulation versus government oversight.",
+    imageStyle: "justice",
+    metrics: ["66% neutral framing", "Centre 48%", "Medium confidence"],
+  },
+  {
+    slug: "climate-pledges-vs-reality",
+    category: "Environmental",
+    date: "Aug 26, 2026",
+    title: "Climate Pledges vs. Reality: The Disconnect",
+    description:
+      "A linguistic analysis of corporate sustainability reports, highlighting the gap between declared intentions and actionable metrics.",
+    imageStyle: "climate",
+    metrics: ["69% neutral framing", "Centre 56%", "High confidence"],
+  },
+];
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+    <main id="top">
+        <HeroSection />
+        <section
+          id="latest"
+          aria-labelledby="latest-title"
+          className="mx-auto w-[calc(100%-2.625rem)] max-w-290 pb-15.75 max-[700px]:w-[calc(100%-2rem)] max-[460px]:pb-11.5">
+          <div className="border-b border-[#dfdcda] pb-2.25">
+            <p
+              id="latest-title"
+              className="m-0 text-xs font-bold uppercase tracking-[0.08em] text-[#58646d]">
+              Latest analyses
+            </p>
+          </div>
+          <div className="grid grid-cols-1 gap-x-6.5 gap-y-6.25 pt-6.75 min-[461px]:grid-cols-2 min-[701px]:grid-cols-3 min-[701px]:gap-y-6.5">
+            {stories.map((story) => (
+              <ArticleCard key={story.title} story={story} />
+            ))}
+          </div>
+        </section>
+    </main>
   );
 }
